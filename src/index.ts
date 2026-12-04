@@ -1,18 +1,18 @@
-/**
- * Welcome to Cloudflare Workers! This is your first worker.
- *
- * - Run `npm run dev` in your terminal to start a development server
- * - Open a browser tab at http://localhost:8787/ to see your worker in action
- * - Run `npm run deploy` to publish your worker
- *
- * Bind resources to your worker in `wrangler.jsonc`. After adding bindings, a type definition for the
- * `Env` object can be regenerated with `npm run cf-typegen`.
- *
- * Learn more at https://developers.cloudflare.com/workers/
- */
+
+import { AutoRouter } from "itty-router";
+
+import { router as pagesRouter } from "./pages";
+import { router as apisRouter } from "./apis";
+
+export const X_OPTIONS = {
+	BASE_URL: "https://bryanpcooper.com",
+	BASE_WWW_URL: "https://www.bryanpcooper.com",
+}
+
+const router = AutoRouter();
+router.all("*", pagesRouter.fetch);
+router.all("*", apisRouter.fetch);
 
 export default {
-	async fetch(request, env, ctx): Promise<Response> {
-		return new Response("Hello World!");
-	},
+	...router,
 } satisfies ExportedHandler<Env>;

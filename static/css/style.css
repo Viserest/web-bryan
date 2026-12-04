@@ -1,0 +1,23 @@
+html[data-theme="light"] {
+	--bg: #efefef;
+	--bg-dark: #dddddd;
+	--bg-light: #ffffff;
+	--text: #080808;
+}
+
+html[data-theme="dark"] {
+	--bg: #181818;
+	--bg-dark: #0f0f0f;
+	--bg-light: #232323;
+	--text: #efefef;
+}
+
+body {
+	background-color: var(--bg-dark);
+	color: var(--text);
+}
+
+#entry {
+	background-color: var(--bg);
+	padding: 10px;
+}
